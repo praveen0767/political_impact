@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+
+  /* Unified Brand Color System - Strict Colors Only */
+  --color-primary: #286B7C; /* Political Teal */
+  --color-secondary: #1F1750; /* Royal Indigo */
+  
+  --color-text-primary: #1F1750; /* Deep Indigo */
+  --color-text-secondary: #475569; /* Slate (Readable Body) */
+  --color-border: #E2E8F0; /* Light Grey */
+
+  --radius-card: 16px;
+  --radius-button: 8px;
+
+  /* Brand Surface System */
+  --surface-01: #FFFFFF; /* Pure White */
+  --surface-02: #F4FAFB; /* Teal Mist */
+  --surface-03: #FCFCFC; /* Editorial White */
+  --surface-04: #F7F6FC; /* Indigo Mist */
+  --surface-05: #F8F9FA; /* Light Grey (Cards) */
+  --surface-06: #161D3B; /* Deep Indigo (Map/Footer) */
+}
+
+@layer utilities {
+  .texture-network {
+    background-image: radial-gradient(var(--color-primary) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-color: var(--surface-02);
+  }
+  .texture-contour {
+    background-image: repeating-radial-gradient(circle at 0 0, transparent 0, var(--surface-04) 10px, rgba(31, 23, 80, 0.03) 11px, rgba(31, 23, 80, 0.03) 12px, transparent 13px);
+    background-color: var(--surface-04);
+  }
+  .texture-grid {
+    background-image: 
+      radial-gradient(circle at center, rgba(255,255,255,0.05) 0, transparent 2px),
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 40px 40px;
+    background-color: var(--surface-06);
+  }
+}
+
+@layer base {
+  :root {
+    /* Base Next.js variables if needed by Shadcn */
+    --background: 60 10% 98%; /* Warm White HSL approx */
+    --foreground: 248 55% 20%; /* Deep Indigo HSL approx */
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+  
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Strict Typography Hierarchy Base */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--color-secondary);
+  }
+}
+
+/* Custom Scrollbar for a premium feel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Elegant, Slow Animations */
+@keyframes editorial-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.01); }
+}
+.animate-editorial-pulse {
+  animation: editorial-pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Logo Brush Stroke Clip Path (for use in images) */
+.clip-brush-stroke {
+  clip-path: url(#brush-stroke-clip);
+}

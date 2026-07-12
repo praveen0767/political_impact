@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Activity, Shield, Crosshair, Database, Terminal, Users, TrendingUp, Radio, FileText, PieChart, BarChart2 } from "lucide-react";
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, LineChart, Line } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, LineChart, Line, Cell } from 'recharts';
 import { useState, useEffect } from "react";
 import { APMap } from "@/components/ui/APMap";
 import Link from "next/link";
@@ -178,12 +178,12 @@ export default function AnalyticsPage() {
                     <Tooltip 
                       cursor={{fill: '#f8fafc'}}
                       contentStyle={{ backgroundColor: '#fff', borderColor: '#e2e8f0', color: '#1e293b', fontSize: '12px', fontFamily: 'sans-serif', borderRadius: '4px' }}
-                      formatter={(value: number) => new Intl.NumberFormat('en-IN').format(value)}
+                      formatter={(value: any) => new Intl.NumberFormat('en-IN').format(Number(value || 0))}
                     />
                     <Bar dataKey="count" fill="var(--color-secondary)" radius={[0, 2, 2, 0]}>
                       {
                         engagementFunnel.map((entry, index) => (
-                          <cell key={`cell-${index}`} fill={index === engagementFunnel.length - 1 ? "var(--color-primary)" : `var(--color-secondary)`} opacity={1 - (index * 0.15)} />
+                          <Cell key={`cell-${index}`} fill={index === engagementFunnel.length - 1 ? "var(--color-primary)" : `var(--color-secondary)`} opacity={1 - (index * 0.15)} />
                         ))
                       }
                     </Bar>

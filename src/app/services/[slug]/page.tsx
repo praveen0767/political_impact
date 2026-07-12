@@ -2,14 +2,14 @@
 
 import { notFound } from "next/navigation";
 import { services } from "@/data/services";
-import { ArrowLeft, Cpu, Activity, Database, Crosshair, Network, Shield, Hexagon } from "lucide-react";
+import { ArrowLeft, Cpu, Activity, Database, Crosshair, Network, Shield, Hexagon, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { use, useState, useEffect } from "react";
 
 export default function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = use(params);
-  const service = services.find((s) => s.slug === resolvedParams.slug);
+  const service = services.find((s) => s.id === resolvedParams.slug);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -24,9 +24,9 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
   const renderVisualization = () => {
     if (!mounted) return null;
 
-    const type = service.slug.includes('research') ? 'data-lake' 
-               : service.slug.includes('reputation') ? 'defense-shield'
-               : service.slug.includes('grassroots') ? 'network-graph'
+    const type = service.id.includes('research') ? 'data-lake' 
+               : service.id.includes('reputation') ? 'defense-shield'
+               : service.id.includes('grassroots') ? 'network-graph'
                : 'ai-core';
 
     if (type === 'data-lake') {
@@ -183,14 +183,14 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
               
               <div className="mb-12">
                 <p className="font-sans text-xl md:text-2xl text-slate-600 leading-relaxed font-light">
-                  {service.description}
+                  {service.shortDescription}
                 </p>
               </div>
 
               <div className="space-y-8">
                 <h3 className="font-serif text-2xl font-bold text-[var(--color-secondary)] border-b border-slate-200 pb-4 mb-6">Strategic Execution</h3>
                 <div className="font-sans text-lg text-slate-600 leading-relaxed space-y-6">
-                  {service.content.split('\n').map((paragraph, idx) => (
+                  {service.deliverables.map((item, idx) => (
                     <motion.div 
                       initial={{ opacity: 0, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
@@ -203,7 +203,7 @@ export default function ServicePage({ params }: { params: Promise<{ slug: string
                         <div className="w-2 h-2 rounded-full bg-[var(--color-primary)]"></div>
                       </div>
                       <div className="font-light text-slate-700">
-                        {paragraph}
+                        {item}
                       </div>
                     </motion.div>
                   ))}
